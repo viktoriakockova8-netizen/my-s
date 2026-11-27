@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constellation of Hearts — Пространство поддержки</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(ellipse at bottom, #111b33 0%, #070a14 100%);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 15% 25%, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 35% 65%, #a3c2ff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 55% 15%, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 75% 80%, #d4e3ff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 85% 35%, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 25% 85%, #8cb3ff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 65% 45%, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 45% 90%, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90% 70%, #a3c2ff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 10% 50%, #ffffff, rgba(0,0,0,0));
+            background-size: 350px 350px;
+            animation: twinkle 6s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .top-label {
+            font-size: 11px;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: #7ea6f5;
+            margin-bottom: 45px;
+            font-weight: 600;
+        }
+
+        .icon-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+
+        .icon-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid rgba(92, 148, 255, 0.25);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .icon-wrapper::after {
+            content: '';
+            position: absolute;
+            width: 82%;
+            height: 82%;
+            border-radius: 50%;
+            border: 1px solid rgba(92, 148, 255, 0.45);
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+        }
+
+        .neon-star {
+            width: 38px;
+            height: 38px;
+            fill: none;
+            stroke: #8bb8ff;
+            stroke-width: 1.8;
+            filter: drop-shadow(0 0 8px #3b82f6) drop-shadow(0 0 18px #60a5fa);
+            animation: pulseStar 3s infinite ease-in-out;
+        }
+
+        @keyframes pulseStar {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px #3b82f6) drop-shadow(0 0 16px #60a5fa); }
+            50% { transform: scale(1.06); filter: drop-shadow(0 0 12px #60a5fa) drop-shadow(0 0 24px #93c5fd); }
+        }
+
+        .subtitle {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #f8fafc;
+            margin-bottom: 24px;
+            text-shadow: 0 0 25px rgba(147, 197, 253, 0.3);
+            line-height: 1.2;
+        }
+
+        .description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #cbd5e1;
+            font-weight: 300;
+            margin-bottom: 40px;
+            max-width: 480px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 18px 36px;
+            border-radius: 12px;
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.8), 0 0 15px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+            border-color: rgba(147, 197, 253, 0.8);
+            box-shadow: 0 10px 30px rgba(29, 78, 216, 0.5), 0 0 20px rgba(96, 165, 250, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 30px;
+            }
+            .description {
+                font-size: 14px;
+            }
+            .btn {
+                width: 100%;
+                padding: 16px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <main class="container">
+        <div class="top-label">Пространство общения и поддержки</div>
+
+        <div class="icon-wrapper">
+            <svg class="neon-star" viewBox="0 0 24 24" xmlns="http://w3.org">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.2L12 17.5L5.8 21.2L7.5 14.2L2 9.5L9.2 8.8L12 2Z"/>
+            </svg>
+        </div>
+
+        <div class="subtitle">Здесь можно выдохнуть</div>
+        <h1>Constellation of Hearts</h1>
+
+        <p class="description">
+            В наше время важно получить правильную поддержку, и мы сделаны для этого. Мы ожидаем и рады каждому человеку, что приходит к нам с личной ситуацией.
+        </p>
+
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn">
+            Написать в бот поддержки
+        </a>
+    </main>
+
+</body>
+</html>
